@@ -26,6 +26,7 @@ public class DriveTrain extends LinearOpMode {
     public DcMotor intakeMotor = null;
     public DcMotor intakeMotorBack = null;
     public DcMotor shooterMotor = null;
+    public Servo hoodServo = null;
 
     @Override
     public void runOpMode() {
@@ -35,6 +36,8 @@ public class DriveTrain extends LinearOpMode {
         //backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
         intakeMotorBack = hardwareMap.get(DcMotor.class, "intake_motor_back");
+        shooterMotor = hardwareMap.get(DcMotor.class, "shooter_motor");
+        hoodServo = hardwareMap.get(Servo.class, "hood_servo");
 
         //To be changed
 
@@ -43,7 +46,8 @@ public class DriveTrain extends LinearOpMode {
         //frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         //backRightDrive.setDirection(DcMotor.Direction.FORWARD);
         intakeMotor.setDirection(DcMotor.Direction.REVERSE);
-        intakeMotorBack.setDirection(DcMotor.Direction.REVERSE);
+        intakeMotorBack.setDirection(DcMotor.Direction.FORWARD);
+        shooterMotor.setDirection(DcMotor.Direction.FORWARD);
 
         //frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         //frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -54,6 +58,7 @@ public class DriveTrain extends LinearOpMode {
 
 
         telemetry.addData("Status", "Initialized");
+        telemetry.addData("hoodServo", hoodServo.getPosition());
         telemetry.update();
 
 
@@ -73,6 +78,7 @@ public class DriveTrain extends LinearOpMode {
             }
 
             if (gamepad1.a) {
+                shooterMotor.setPower(0.7);
                 if (gamepad1.right_bumper) {
                     intakeMotor.setPower(-1);
                     intakeMotorBack.setPower(-1);
@@ -81,10 +87,20 @@ public class DriveTrain extends LinearOpMode {
                     intakeMotorBack.setPower(1);
                 }
             } else {
+                shooterMotor.setPower(0);
                 intakeMotorBack.setPower(0);
                 intakeMotor.setPower(0);
             }
 
+            if (gamepad1.b) {
+                if (gamepad1.right_bumper) {
+                    hoodServo.setPosition(0.3);
+                } else {
+                    hoodServo.setPosition(0.15);
+                }
+            } else {
+                hoodServo.setPosition(0);
+            }
 
             double max;
 
