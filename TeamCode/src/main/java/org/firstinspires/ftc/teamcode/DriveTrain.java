@@ -19,31 +19,36 @@ import org.firstinspires.ftc.robotcore.internal.camera.delegating.DelegatingCapt
 
 public class DriveTrain extends LinearOpMode {
     private ElapsedTime runtime = new ElapsedTime();
-    public DcMotor frontLeftDrive = null;
-    public DcMotor backLeftDrive = null;
-    public DcMotor frontRightDrive = null;
-    public DcMotor backRightDrive = null;
+    //public DcMotor frontLeftDrive = null;
+    //public DcMotor backLeftDrive = null;
+    //public DcMotor frontRightDrive = null;
+    //public DcMotor backRightDrive = null;
     public DcMotor intakeMotor = null;
+    public DcMotor intakeMotorBack = null;
     public DcMotor shooterMotor = null;
 
     @Override
     public void runOpMode() {
-        frontLeftDrive = hardwareMap.get(DcMotor.class, "front_left_drive");
-        backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
-        frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
-        backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+        //frontLeftDrive = hardwareMap.get(DcMotor.class, "front_left_drive");
+        //backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
+        //frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
+        //backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+        intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
+        intakeMotorBack = hardwareMap.get(DcMotor.class, "intake_motor_back");
 
         //To be changed
 
-        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        //frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        //backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        //frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        //backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        intakeMotor.setDirection(DcMotor.Direction.REVERSE);
+        intakeMotorBack.setDirection(DcMotor.Direction.REVERSE);
 
-        frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        //frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        //frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        //backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        //backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         //To be changed
 
@@ -67,6 +72,20 @@ public class DriveTrain extends LinearOpMode {
                 modifier = 1.5;
             }
 
+            if (gamepad1.a) {
+                if (gamepad1.right_bumper) {
+                    intakeMotor.setPower(-1);
+                    intakeMotorBack.setPower(-1);
+                } else {
+                    intakeMotor.setPower(1);
+                    intakeMotorBack.setPower(1);
+                }
+            } else {
+                intakeMotorBack.setPower(0);
+                intakeMotor.setPower(0);
+            }
+
+
             double max;
 
             double axial = -gamepad1.left_stick_y;
@@ -89,10 +108,10 @@ public class DriveTrain extends LinearOpMode {
                 backRightPower /= max;
             }
 
-            frontLeftDrive.setPower(frontLeftPower * modifier);
-            frontRightDrive.setPower(frontRightPower * modifier);
-            backLeftDrive.setPower(backLeftPower * modifier);
-            backRightDrive.setPower(backRightPower * modifier);
+            //frontLeftDrive.setPower(frontLeftPower * modifier);
+            //frontRightDrive.setPower(frontRightPower * modifier);
+            //backLeftDrive.setPower(backLeftPower * modifier);
+            //backRightDrive.setPower(backRightPower * modifier);
 
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
