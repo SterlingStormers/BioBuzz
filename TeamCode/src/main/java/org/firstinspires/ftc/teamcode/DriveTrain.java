@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.robotcontroller.external.samples.SensorGoBildaPinpoint;
 import org.firstinspires.ftc.robotcore.internal.camera.delegating.DelegatingCaptureSequence;
@@ -23,6 +24,7 @@ public class DriveTrain extends LinearOpMode {
     //public DcMotor backLeftDrive = null;
     //public DcMotor frontRightDrive = null;
     //public DcMotor backRightDrive = null;
+    public DcMotorEx turretMotor = null;
     public DcMotor intakeMotor = null;
     public DcMotor intakeMotorBack = null;
     public DcMotor shooterMotor = null;
@@ -34,6 +36,7 @@ public class DriveTrain extends LinearOpMode {
         //backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
         //frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         //backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+        turretMotor = hardwareMap.get(DcMotorEx.class, "turret_motor");
         intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
         intakeMotorBack = hardwareMap.get(DcMotor.class, "intake_motor_back");
         shooterMotor = hardwareMap.get(DcMotor.class, "shooter_motor");
