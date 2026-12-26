@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
-public class TurretADRC {
+public class ADRC {
     private final double b0;
     private final double omega_c;
     private final double omega_o;
@@ -10,7 +10,7 @@ public class TurretADRC {
     private double z3;
     private double lastEffort;
 
-    public TurretADRC(double b0, double omega_c, double omega_o) {
+    public ADRC(double b0, double omega_c, double omega_o) {
         this.b0 = b0;
         this.omega_c = omega_c;
         this.omega_o = omega_o;

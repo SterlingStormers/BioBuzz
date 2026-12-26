@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import android.util.Size;
 
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -12,6 +14,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+
 
 import org.firstinspires.ftc.robotcontroller.external.samples.SensorGoBildaPinpoint;
 import org.firstinspires.ftc.robotcore.internal.camera.delegating.DelegatingCaptureSequence;
@@ -37,6 +40,8 @@ public class DriveTrain extends LinearOpMode {
         //frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         //backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         turretMotor = hardwareMap.get(DcMotorEx.class, "turret_motor");
+        turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
         intakeMotorBack = hardwareMap.get(DcMotor.class, "intake_motor_back");
         shooterMotor = hardwareMap.get(DcMotor.class, "shooter_motor");
@@ -67,10 +72,27 @@ public class DriveTrain extends LinearOpMode {
 
         ElapsedTime shooterTimer = new ElapsedTime();
 
+        ADRC turretAdrc = new ADRC(0.5, 5.0, 20.0);
+        TurretAutoAim turretAutoAim = new TurretAutoAim();
+        double lastTurretTime = System.nanoTime() / 1e9;
+
         waitForStart();
         runtime.reset();
 
         while (opModeIsActive()) {
+            double currentTurretTime = System.nanoTime() / 1e9;
+            double turretDt = currentTurretTime - lastTurretTime;
+            lastTurretTime = currentTurretTime;
+
+            double turretTargetAngle = 0;
+
+//            double turretTargetAngle = turretAutoAim.robotRotate(currentPose);
+
+            double currentTurretAngle = turretMotor.getCurrentPosition() * (360.0 / 1478.675);
+
+            double turretEffort = turretAdrc.process(turretTargetAngle, currentTurretAngle, turretDt);
+
+            turretMotor.setPower(turretEffort);
             double modifier = 1;
 
             if (gamepad1.left_bumper) {
