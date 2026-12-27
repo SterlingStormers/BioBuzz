@@ -23,44 +23,45 @@ import org.firstinspires.ftc.robotcore.internal.camera.delegating.DelegatingCapt
 
 public class DriveTrain extends LinearOpMode {
     private ElapsedTime runtime = new ElapsedTime();
-    //public DcMotor frontLeftDrive = null;
-    //public DcMotor backLeftDrive = null;
-    //public DcMotor frontRightDrive = null;
-    //public DcMotor backRightDrive = null;
-    public DcMotorEx turretMotor = null;
+    public DcMotor frontLeftDrive = null;
+    public DcMotor backLeftDrive = null;
+    public DcMotor frontRightDrive = null;
+    public DcMotor backRightDrive = null;
+    //public DcMotorEx turretMotor = null;
     public DcMotor intakeMotor = null;
     public DcMotor intakeMotorBack = null;
-    public DcMotor shooterMotor = null;
+    public DcMotorEx shooterMotor = null;
     public Servo hoodServo = null;
 
     @Override
     public void runOpMode() {
-        //frontLeftDrive = hardwareMap.get(DcMotor.class, "front_left_drive");
-        //backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
-        //frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
-        //backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
-        turretMotor = hardwareMap.get(DcMotorEx.class, "turret_motor");
-        turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
+        frontLeftDrive = hardwareMap.get(DcMotor.class, "front_left_drive");
+        backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
+        frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
+        backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+        //turretMotor = hardwareMap.get(DcMotorEx.class, "turret_motor");
+        intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor_front");
         intakeMotorBack = hardwareMap.get(DcMotor.class, "intake_motor_back");
-        shooterMotor = hardwareMap.get(DcMotor.class, "shooter_motor");
+        shooterMotor = hardwareMap.get(DcMotorEx.class, "shooter_motor");
         hoodServo = hardwareMap.get(Servo.class, "hood_servo");
 
         //To be changed
 
-        //frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        //backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        //frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        //backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
         intakeMotor.setDirection(DcMotor.Direction.REVERSE);
         intakeMotorBack.setDirection(DcMotor.Direction.FORWARD);
         shooterMotor.setDirection(DcMotor.Direction.FORWARD);
 
-        //frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        //frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        //backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        //backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        //turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        //turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         //To be changed
 
@@ -72,12 +73,12 @@ public class DriveTrain extends LinearOpMode {
 
         ElapsedTime shooterTimer = new ElapsedTime();
 
-        ADRC turretAdrc = new ADRC(0.5, 5.0, 20.0);
+        ADRC turretAdrc = new ADRC(8000, 12.0, 40.0);
         TurretAutoAim turretAutoAim = new TurretAutoAim();
-        double lastTurretTime = System.nanoTime() / 1e9;
 
         waitForStart();
         runtime.reset();
+        double lastTurretTime = System.nanoTime() / 1e9;
 
         while (opModeIsActive()) {
             double currentTurretTime = System.nanoTime() / 1e9;
@@ -88,11 +89,11 @@ public class DriveTrain extends LinearOpMode {
 
 //            double turretTargetAngle = turretAutoAim.robotRotate(currentPose);
 
-            double currentTurretAngle = turretMotor.getCurrentPosition() * (360.0 / 1478.675);
+            //double currentTurretAngle = turretMotor.getCurrentPosition() * (360.0 / 1478.675);
 
-            double turretEffort = turretAdrc.process(turretTargetAngle, currentTurretAngle, turretDt);
+            //double turretEffort = turretAdrc.process(turretTargetAngle, currentTurretAngle, turretDt);
 
-            turretMotor.setPower(turretEffort);
+            //turretMotor.setPower(turretEffort);
             double modifier = 1;
 
             if (gamepad1.left_bumper) {
@@ -102,9 +103,9 @@ public class DriveTrain extends LinearOpMode {
                 modifier = 1.5;
             }
 
-            if (gamepad1.a) {
+            if (gamepad2.a) {
                 shooterMotor.setPower(0.7);
-                if (gamepad1.right_bumper) {
+                if (gamepad2.right_bumper) {
                     intakeMotor.setPower(-1);
                     intakeMotorBack.setPower(-1);
                 } else {
@@ -117,8 +118,8 @@ public class DriveTrain extends LinearOpMode {
                 intakeMotor.setPower(0);
             }
 
-            if (gamepad1.b) {
-                if (gamepad1.right_bumper) {
+            if (gamepad2.b) {
+                if (gamepad2.right_bumper) {
                     hoodServo.setPosition(0.3);
                 } else {
                     hoodServo.setPosition(0.15);
@@ -149,14 +150,15 @@ public class DriveTrain extends LinearOpMode {
                 backRightPower /= max;
             }
 
-            //frontLeftDrive.setPower(frontLeftPower * modifier);
-            //frontRightDrive.setPower(frontRightPower * modifier);
-            //backLeftDrive.setPower(backLeftPower * modifier);
-            //backRightDrive.setPower(backRightPower * modifier);
+            frontLeftDrive.setPower(frontLeftPower * modifier);
+            frontRightDrive.setPower(frontRightPower * modifier);
+            backLeftDrive.setPower(backLeftPower * modifier);
+            backRightDrive.setPower(backRightPower * modifier);
 
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
+            telemetry.addData("dt", turretDt);
             telemetry.update();
         }
     }

@@ -7,7 +7,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class TurretAutoAim {
     public static double TARGET_X = 57.31;
     public static double TARGET_Y = 71.89;
-
     public static double MIN_DEG = -180;
     public static double MAX_DEG = 180;
     public double robotRotate(Pose robot) {
