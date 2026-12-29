@@ -48,9 +48,9 @@ public class DriveTrain extends LinearOpMode {
         //To be changed
 
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-        frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+        frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
+        backRightDrive.setDirection(DcMotor.Direction.REVERSE);
         intakeMotor.setDirection(DcMotor.Direction.REVERSE);
         intakeMotorBack.setDirection(DcMotor.Direction.FORWARD);
         shooterMotor.setDirection(DcMotor.Direction.FORWARD);
@@ -73,7 +73,7 @@ public class DriveTrain extends LinearOpMode {
 
         ElapsedTime shooterTimer = new ElapsedTime();
 
-        ADRC turretAdrc = new ADRC(8000, 12.0, 40.0);
+        ADRC turretAdrc = new ADRC(2510.4, 1.0, 70.0);
         TurretAutoAim turretAutoAim = new TurretAutoAim();
 
         waitForStart();
@@ -150,9 +150,9 @@ public class DriveTrain extends LinearOpMode {
                 backRightPower /= max;
             }
 
-            frontLeftDrive.setPower(frontLeftPower * modifier);
-            frontRightDrive.setPower(frontRightPower * modifier);
-            backLeftDrive.setPower(backLeftPower * modifier);
+            //frontLeftDrive.setPower(frontLeftPower * modifier);
+            //frontRightDrive.setPower(frontRightPower * modifier);
+            //backLeftDrive.setPower(backLeftPower * modifier);
             backRightDrive.setPower(backRightPower * modifier);
 
             telemetry.addData("Status", "Run Time: " + runtime.toString());
