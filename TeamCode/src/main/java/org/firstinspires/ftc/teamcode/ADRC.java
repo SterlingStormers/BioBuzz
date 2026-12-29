@@ -4,10 +4,9 @@ public class ADRC {
     private final double b0;
     private final double omega_c;
     private final double omega_o;
-
-    private double z1;
-    private double z2;
-    private double z3;
+    private double estPos;
+    private double estVel;
+    private double estForce;
     private double lastEffort;
 
     public ADRC(double b0, double omega_c, double omega_o) {
@@ -17,32 +16,32 @@ public class ADRC {
         reset();
     }
 
-    public double process(double target, double measured, double dt) {
-        double beta1 = 3 * omega_o;
-        double beta2 = 3 * omega_o * omega_o;
-        double beta3 = omega_o * omega_o * omega_o;
+    public double process(double target, double current, double dt) {
+        double posFixGain = 3 * omega_o;
+        double velFixGain = 3 * omega_o * omega_o;
+        double forceFixGain = omega_o * omega_o * omega_o;
 
-        double e = z1 - measured;
-        z1 += dt * (z2 - beta1 * e);
-        z2 += dt * (z3 + b0 * lastEffort - beta2 * e);
-        z3 += dt * (-beta3 * e);
+        double guessError = estPos - current;
+        estPos += dt * (estVel - posFixGain * guessError);
+        estVel += dt * (estForce + b0 * lastEffort - velFixGain * guessError);
+        estForce += dt * (-forceFixGain * guessError);
 
         double kp = omega_c * omega_c;
         double kd = 2 * omega_c;
-        double effort = (kp * (target - z1) - kd * z2 - z3) / b0;
+        double effort = (kp * (target - estPos) - kd * estVel - estForce) / b0;
 
         lastEffort = effort;
         return effort;
     }
 
     public void reset() {
-        z1 = 0;
-        z2 = 0;
-        z3 = 0;
+        estPos = 0;
+        estVel = 0;
+        estForce = 0;
         lastEffort = 0;
     }
 
-    public double getPosition() { return z1; }
-    public double getVelocity() { return z2; }
-    public double getDisturbance() { return z3; }
+    public double getPosition() { return estPos; }
+    public double getVelocity() { return estVel; }
+    public double getDisturbance() { return estForce; }
 }

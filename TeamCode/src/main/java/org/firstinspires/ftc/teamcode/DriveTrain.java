@@ -27,7 +27,7 @@ public class DriveTrain extends LinearOpMode {
     public DcMotor backLeftDrive = null;
     public DcMotor frontRightDrive = null;
     public DcMotor backRightDrive = null;
-    //public DcMotorEx turretMotor = null;
+    public DcMotorEx turretMotor = null;
     public DcMotor intakeMotor = null;
     public DcMotor intakeMotorBack = null;
     public DcMotorEx shooterMotor = null;
@@ -39,7 +39,7 @@ public class DriveTrain extends LinearOpMode {
         backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
-        //turretMotor = hardwareMap.get(DcMotorEx.class, "turret_motor");
+        turretMotor = hardwareMap.get(DcMotorEx.class, "turret_motor");
         intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor_front");
         intakeMotorBack = hardwareMap.get(DcMotor.class, "intake_motor_back");
         shooterMotor = hardwareMap.get(DcMotorEx.class, "shooter_motor");
@@ -89,11 +89,11 @@ public class DriveTrain extends LinearOpMode {
 
 //            double turretTargetAngle = turretAutoAim.robotRotate(currentPose);
 
-            //double currentTurretAngle = turretMotor.getCurrentPosition() * (360.0 / 1478.675);
+            double currentTurretAngle = turretMotor.getCurrentPosition() * (360.0 / 1478.675);
 
-            //double turretEffort = turretAdrc.process(turretTargetAngle, currentTurretAngle, turretDt);
+            double turretEffort = turretAdrc.process(turretTargetAngle, currentTurretAngle, turretDt);
 
-            //turretMotor.setPower(turretEffort);
+            turretMotor.setPower(turretEffort);
             double modifier = 1;
 
             if (gamepad1.left_bumper) {
