@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.I2cDevice;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -32,6 +33,7 @@ public class DriveTrain extends LinearOpMode {
     public DcMotor intakeMotorBack = null;
     public DcMotorEx shooterMotor = null;
     public Servo hoodServo = null;
+    public I2cDevice pinpoint = null;
 
     @Override
     public void runOpMode() {
